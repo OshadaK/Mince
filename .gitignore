@@ -11,6 +11,7 @@ __pycache__/
 logs/
 
 # Build output: the SQLite database is rebuilt from the CSVs in data/
+build/
 *.sqlite
 *.sqlite3
 *.db

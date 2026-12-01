@@ -12,7 +12,9 @@ to) at the start of each session.
   or drive paths, no account details. Private paths and secrets live in
   `~/.config/mince/config.toml` (`chmod 600`): the audio archive's location
   and, from task 3, the Patreon feed URL (it contains a private token).
-- Python code passes `pyright` and `ruff check` with no errors before committing.
+- Before committing: `pyright`, `ruff check` and `hintcheck names` report no
+  errors, `uv run pytest -q` and `uv run python -m mince --selftest` pass, and
+  `uv run python -m mince build` succeeds on the real data.
 
 ## Decisions
 
@@ -27,9 +29,17 @@ to) at the start of each session.
   it from `main` / `docs`. Rebuild before committing data changes. All site
   content is public anyway.
 - **Episode IDs:** labels are text, never integers ("Parsnips 50 And A Half"
-  exists). Series: Mince, Parsnips, Collection. Sort by release date.
-  "104 (P13)" in the old sheet is one episode that is both Mince 104 and
-  Parsnips 13.
+  exists). Series: Mince, Parsnips. Sort by release date. "104 (P13)" in
+  the old sheet is one episode that is both Mince 104 and Parsnips 13
+  (public). Collections live in `collections.csv`; Mince 36 and 98 are both
+  a main episode and a collection (linked).
+- **Regular names:** Honky Tonk and Thin Richmond (Bob) and Ronnie Hot Dogs
+  (Andy; also spelled Ronnie Hot Dog, Hot Dog Ron, Hot Dog Ronnie) are marked
+  in `names.csv` `regular`. Explicit twists on them (Ronnie Hotpot, Ronnie
+  Hot Tits, the three Mince 76 names) go in `twist_of`. Other "Ron" names
+  are standalone.
+- **Statuses:** each host's names per episode are `unchecked`, `names_only`
+  or `checked`, with an optional per-host note (often the names' theme).
 - **Patreon:** Parsnips episodes are Patreon-only. Their names and
   descriptions are shown and searchable like all others. Their audio,
   transcripts and transcript snippets never go on the site or in the repo.

@@ -2,7 +2,9 @@
 name = "mince"
 version = "0.1.0"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "openpyxl>=3.1.5",
+]
 
 [tool.uv]
 python-preference = "only-managed"
@@ -26,3 +28,15 @@ target-version = "py314"
 # F: basic errors (undefined names, unused imports and variables).
 select = ["ANN", "F"]
 ignore = ["ANN401"]  # allow typing.Any where a value really can be anything
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "types-openpyxl>=3.1.5.20261122",
+]
+
+# Tests: `uv run pytest` (offline; temporary folders only). The project folder goes on
+# the import path so the tests can import the `mince` package.
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,49 +1,47 @@
 # Handoff — 2026-12-02
 
 ## Task
-Task 1 of `PLAN.md`: project setup.
+Task 2 of `PLAN.md`: data model + import.
 
 ## Done
-- git repo on `main`; uv project `mince` (Python 3.14.10, `only-managed`),
-  pyright/ruff settings; no packages yet. pyright and ruff pass.
-- Layout: `data/` (CSV master files, empty), `mince/` (build code, empty
-  package), `docs/` (built site for GitHub Pages, empty).
-- `.gitignore`: environment, logs, SQLite files, `data/source/`, transcripts,
-  audio files.
-- README.md and CLAUDE.md written; planning decisions moved into CLAUDE.md.
-- Private paths kept out of the repo, in `~/.config/mince/config.toml`.
-- Published on GitHub and switched to public. Commits are authored with the
-  GitHub username and no-reply email (set for this repo only).
+- CSV master files in `data/`: `episodes.csv` (161), `names.csv` (471),
+  `collections.csv` (34), `regular_names.csv` (2). Columns and rules: README.
+- `uv run python -m mince import` (one-off, refuses to overwrite) and
+  `uv run python -m mince build` (CSVs -> `build/mince.sqlite`, lists every
+  problem with file and line, keeps the last good database).
+- Tests (pytest, 43, offline) and `--selftest`; pyright, ruff, hintcheck names
+  clean; `hintcheck sums` showed test runs change no real files.
+- Packages: openpyxl; dev: pytest, types-openpyxl.
+- Added Mince to uv-updater's `projects.toml` and hintcheck's `hintcheck.toml`
+  (both repos had other sessions' uncommitted changes; not committed by this
+  session).
 
 ## Half-done
-- Nothing.
+- The import report (`data/source/import-report.txt`, git-ignored) lists rows
+  for the owner to fix by hand in the CSVs: 3 line-count mismatches (Mince 27,
+  28, 47, Andy) and 11 chosen-description differences (Mince 29, 40, 50, 54,
+  65–69, 74). Run `build` after each edit.
 
 ## Next step
-Task 2: data model + import (CSV master files, SQLite build with checks,
-import of the old sheet, list of mismatched rows).
+Task 3: full episode list (feeds, archive file names); add missing episodes as
+unchecked.
 
 ## Decisions made (move lasting ones into CLAUDE.md)
-- All in CLAUDE.md.
-
-## Notes on the old sheet (for task 2)
-- Tab "Mince Names": one row per episode. Columns: Episode #, Episode Name,
-  Synopsis, Release Date, Names for Bob, Descriptions for Bob, Names for Andy,
-  Descriptions for Andy, (formula title column), Bob's name, Bob description,
-  Andy's name, Andy description. The last four are the "chosen" name → a
-  chosen flag on the name row.
-- Names are multi-line cells; description cells line up with them line by line,
-  `-` on a line = no description. A single `-` for several names = none have
-  descriptions.
-- `-` in a Names cell = checked, no names given. Blank = not checked yet.
-- Existing names and descriptions are already checked. Only rows where the
-  name and description line counts differ need a decision from me (seen so
-  far: Mince 27, 28, 47). Many later rows have names but blank description
-  cells (descriptions not entered yet → unchecked for descriptions).
-- The sheet stops at Parsnips 41 (Jan 2023); the podcast went on after that.
-- Tab "Collection Timestamps": compilation episodes with dates and synopses; the
-  timestamp columns are empty.
-- Tab "Random calculations": episodes-per-year stats; not needed.
-- Tab "Home": the old lookup page (dropdown + INDEX/MATCH). Reference only.
+- Collections in their own `collections.csv`; Mince 36 ("A Christmas Gift To
+  You") and Mince 98 ("A Song Collection Vol. 1") are both a main episode and a
+  collection (linked; collection access public). Other collections' access is
+  `unknown` until task 3 checks the feeds.
+- Mince 104 / Parsnips 13 is one episode, public.
+- Regular names: Honky Tonk (Bob) and Ronnie Hot Dogs (Andy; spellings Ronnie
+  Hot Dog, Hot Dog Ron, Hot Dog Ronnie) are marked in names.csv `regular`.
+  Ronnie Hotpot (21), Ronnie Hot Tits (23) and the three Mince 76 names are
+  explicit twists (`twist_of`). Other "Ron" names are standalone.
+- Per-host status `unchecked` / `names_only` / `checked`, and a per-host note
+  (e.g. a theme) on the episode. One description line for several names became
+  the note (Mince 22, 29).
+- Titles and synopses had runs of spaces and line breaks collapsed to one space
+  (e.g. a stray line break in Parsnips 38's synopsis).
 
 ## Open questions for me
-- None.
+- Thin Richmond (Bob, Mince 65–69) recurs, and its description only exists in
+  the chosen column. Is it a regular name like Honky Tonk?
