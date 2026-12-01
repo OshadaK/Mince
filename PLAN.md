@@ -2,7 +2,7 @@
 
 Repo: `Mince` on GitHub (public) · Host: GitHub Pages
 
-- [ ] 1. Setup: folder, git, uv (Python 3.14), README/CLAUDE.md, `.gitignore`,
+- [x] 1. Setup: folder, git, uv (Python 3.14), README/CLAUDE.md, `.gitignore`,
         `gh-publish`, switch repo to public
 - [ ] 2. Data model + import: CSV master files for episodes (series, text label
         e.g. "50 And A Half", title, synopsis, date, public/Patreon, names checked

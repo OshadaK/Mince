@@ -1,31 +1,29 @@
 # Handoff — 2026-12-02
 
 ## Task
-Task 1 of `PLAN.md`: project setup (git, uv, layout, README/CLAUDE.md, publish).
+Task 1 of `PLAN.md`: project setup.
 
 ## Done
 - git repo on `main`; uv project `mince` (Python 3.14.10, `only-managed`),
   pyright/ruff settings; no packages yet. pyright and ruff pass.
-- Layout: `data/` (CSV master files, empty), `mince/` (build code, empty),
-  `docs/` (built site, served by GitHub Pages later).
+- Layout: `data/` (CSV master files, empty), `mince/` (build code, empty
+  package), `docs/` (built site for GitHub Pages, empty).
 - `.gitignore`: environment, logs, SQLite files, `data/source/`, transcripts,
   audio files.
-- Private paths moved out of the repo into `~/.config/mince/config.toml`.
+- README.md and CLAUDE.md written; planning decisions moved into CLAUDE.md.
+- Private paths kept out of the repo, in `~/.config/mince/config.toml`.
+- Published on GitHub and switched to public. Commits are authored with the
+  GitHub username and no-reply email (set for this repo only).
 
 ## Half-done
-- README.md and CLAUDE.md written (planning decisions now in CLAUDE.md).
-  First commit made; waiting for me to publish, then switch to public.
+- Nothing.
 
 ## Next step
-Finish task 1.
+Task 2: data model + import (CSV master files, SQLite build with checks,
+import of the old sheet, list of mismatched rows).
 
 ## Decisions made (move lasting ones into CLAUDE.md)
-- Built site goes in `docs/` and is committed (Pages serves `main` / `docs`).
-- Build code is a `mince/` package, run as `uv run python -m mince <command>`.
-- The repo is public: no personal information in any tracked file.
-- Earlier planning decisions (data, hosting, episode IDs, Patreon,
-  transcripts, disclaimer, audio archive, unchecked episodes) go into
-  CLAUDE.md in this task.
+- All in CLAUDE.md.
 
 ## Notes on the old sheet (for task 2)
 - Tab "Mince Names": one row per episode. Columns: Episode #, Episode Name,
