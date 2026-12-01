@@ -1,0 +1,28 @@
+[project]
+name = "mince"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = []
+
+[tool.uv]
+python-preference = "only-managed"
+
+# Type checking: `pyright` and `ruff check` (both uv tools) must report no errors.
+[tool.pyright]
+typeCheckingMode = "strict"
+pythonVersion = "3.14"
+venvPath = "."
+venv = ".venv"
+# Off: "unknown type" reports caused by libraries that ship no type information
+reportUnknownMemberType = false
+reportUnknownArgumentType = false
+reportUnknownVariableType = false
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+# ANN: every function's parameters and return value are annotated.
+# F: basic errors (undefined names, unused imports and variables).
+select = ["ANN", "F"]
+ignore = ["ANN401"]  # allow typing.Any where a value really can be anything

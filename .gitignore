@@ -1,0 +1,30 @@
+# Python environment and the standard publishing ignores
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Build output: the SQLite database is rebuilt from the CSVs in data/
+*.sqlite
+*.sqlite3
+*.db
+
+# The old spreadsheet the CSVs are imported from (private source copy)
+data/source/
+
+# Whisper transcripts: private, never published (copyright)
+transcripts/
+
+# Audio never belongs in the repo
+*.mp3
+*.m4a
+*.ogg
+*.opus
+*.wav
+*.flac
