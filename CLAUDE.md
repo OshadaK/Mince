@@ -11,7 +11,8 @@ to) at the start of each session.
   commit message: no real names except the hosts', no home-folder, machine
   or drive paths, no account details. Private paths and secrets live in
   `~/.config/mince/config.toml` (`chmod 600`): the audio archive's location
-  and, from task 3, the Patreon feed URL (it contains a private token).
+  and the Patreon feed URL (contains a private token; the subscription has
+  ended, so the feed may no longer work).
 - Before committing: `pyright`, `ruff check` and `hintcheck names` report no
   errors, `uv run pytest -q` and `uv run python -m mince --selftest` pass, and
   `uv run python -m mince build` succeeds on the real data.
@@ -33,6 +34,10 @@ to) at the start of each session.
   the old sheet is one episode that is both Mince 104 and Parsnips 13
   (public). Collections live in `collections.csv`; Mince 36 and 98 are both
   a main episode and a collection (linked).
+- **Titles:** never change an episode or collection title based on any
+  source (feeds, file names, Patreon) without showing me first. Odd
+  spellings can be correct: "Instanbul" (Mince 39) is talked about in the
+  episode itself.
 - **Regular names:** Honky Tonk and Thin Richmond (Bob) and Ronnie Hot Dogs
   (Andy; also spelled Ronnie Hot Dog, Hot Dog Ron, Hot Dog Ronnie) are marked
   in `names.csv` `regular`. Explicit twists on them (Ronnie Hotpot, Ronnie
