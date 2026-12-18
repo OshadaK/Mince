@@ -24,3 +24,9 @@ Repo: `Mince` on GitHub (public) · Host: GitHub Pages
 - [ ] 8. Transcript index on the site: topics with timestamps, short snippets,
         link to episode; public episodes only
 - [ ] 9. Collections page (compilations + synopses; timestamps later if wanted)
+
+Small fix for the next session:
+
+- [ ] Add a pyright `exclude` for the git-ignored one-off scripts in
+      `data/source/task3/tools/`: a plain `pyright` reports 26 errors there (the
+      commit check passes, as it skips git-ignored files). Found 2026-12-17.
